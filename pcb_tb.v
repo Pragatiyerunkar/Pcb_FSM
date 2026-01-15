@@ -17,7 +17,7 @@ module tb_PCB;
   wire       recovery_state;
   wire [1:0] invalid_count;
 
-  // Instantiate DUT
+  // Instantiation
   PCB dut (
     .clk(clk),
     .reset(reset),
@@ -50,7 +50,7 @@ module tb_PCB;
     reset  = 0;
     enable = 1;
 
-    // ===============================
+    
     // NORMAL VALID TRANSITIONS
     // start -> ready
     #10 trigger = 1;
@@ -66,7 +66,7 @@ module tb_PCB;
     // finish -> terminate
     #10 new_task = 0;
 
-    // ===============================
+  
     // FORCE INVALID TRANSITIONS
     // (manually corrupt current_state)
     #10;
@@ -84,7 +84,7 @@ module tb_PCB;
     #10;
     release dut.current_state;
 
-    // ===============================
+  
     // Observe recovery to START
     #50;
 
