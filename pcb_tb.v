@@ -71,7 +71,9 @@ module tb_PCB;
     );
   end
 
-  initial begin
-    $shm_open("tb_PCB.shm");
-    $shm_probe(tb_PCB, "AS");
+   initial begin
+    $dumpfile("tb_PCB.vcd");
+    $dumpvars(0, tb_PCB);
   end
+
+endmodule
